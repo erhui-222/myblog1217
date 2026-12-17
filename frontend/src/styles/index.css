@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+.md-body {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #334155;
+  word-wrap: break-word;
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3 {
+  color: #0f172a;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 1.8em 0 0.6em;
+}
+
+.md-body h1 {
+  font-size: 1.6rem;
+}
+
+.md-body h2 {
+  font-size: 1.3rem;
+}
+
+.md-body h3 {
+  font-size: 1.1rem;
+}
+
+.md-body p {
+  margin: 0.8em 0;
+}
+
+.md-body ul,
+.md-body ol {
+  margin: 0.8em 0;
+  padding-left: 1.5em;
+}
+
+.md-body ul {
+  list-style: disc;
+}
+
+.md-body ol {
+  list-style: decimal;
+}
+
+.md-body blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 1em;
+  color: #64748b;
+  margin: 1em 0;
+}
+
+.md-body code {
+  background: #f1f5f9;
+  border-radius: 4px;
+  padding: 0.15em 0.35em;
+  font-size: 0.9em;
+}
+
+.md-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 1em;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.md-body pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.md-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+.md-body th,
+.md-body td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5em 0.75em;
+  text-align: left;
+}

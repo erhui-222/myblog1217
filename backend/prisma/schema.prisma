@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("admins")
+}
+
+model Article {
+  id          Int       @id @default(autoincrement())
+  title       String
+  summary     String?
+  content     String
+  status      String    @default("draft")
+  publishedAt DateTime? @map("published_at")
+  deletedAt   DateTime? @map("deleted_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("articles")
+}
+
+model Setting {
+  id             Int           @id @default(1)
+  siteName       String        @map("site_name")
+  tagline        String?
+  avatar         String?
+  aboutName      String?       @map("about_name")
+  aboutContent   String?       @map("about_content")
+  contactEmail   String?       @map("contact_email")
+  githubUrl      String?       @map("github_url")
+  icpNumber      String?       @map("icp_number")
+  seoTitle       String?       @map("seo_title")
+  seoDescription String?       @map("seo_description")
+  contacts       ContactLink[]
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+
+  @@map("settings")
+}
+
+model ContactLink {
+  id        Int     @id @default(autoincrement())
+  label     String
+  url       String
+  settingId Int     @map("setting_id")
+  setting   Setting @relation(fields: [settingId], references: [id], onDelete: Cascade)
+
+  @@map("contact_links")
+}

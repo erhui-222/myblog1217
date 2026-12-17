@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.workbuddy/
+.env
+*.db
+*.db-journal
+backend/data/*
+backend/uploads/*
+!backend/data/.gitkeep
+!backend/uploads/.gitkeep
+.DS_Store
+npm-debug.log*
